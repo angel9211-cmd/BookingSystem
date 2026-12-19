@@ -7,6 +7,7 @@
 #include "readUtils.h"
 
 //TODO: quando legge da reservations non copia anche l'id
+// creare versione generalizzata di 'Exists' per anche le risorse
 
 char currentCharFile[1];
 
@@ -79,18 +80,18 @@ void backToStartField(int fd) {
 	}
 }
 
-//ricerca da Users.txt un record col nome utente passato
-int userExists(int usersFd, char* username){
+//verifica l'esistenza di un certo elemento nel file in input
+int elementExists(int fd, char* element){
 	int i=0;
 	do {
-		if(read(usersFd,currentCharFile,1)==0) return FALSE;
-		if (currentCharFile[0]!=username[i]) {
-			if(currentCharFile[0]==' ') return FALSE;
-			changeLine(usersFd,1);
+		if(read(fd,currentCharFile,1)==0)return FALSE;
+		if (currentCharFile[0]!=element[i]) {
+			if(currentCharFile[0]==' ')return FALSE;
+			changeLine(fd,1);
 			i=-1;
 			}
 		i++;
-	} while (username[i]!='\0');
+	} while (element[i]!='\0');
 	return TRUE;
 }
 

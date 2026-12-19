@@ -1,1 +1,1 @@
-void createReservation(char*);
+void createReservation(int,char*);

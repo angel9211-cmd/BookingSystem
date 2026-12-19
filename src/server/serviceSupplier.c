@@ -85,27 +85,26 @@ int supplier_userMainCicle(int clientFd,char* username) {
 		readIntoString(clientFd,option);
 		switch (option[0])	{
 			case '0':
-				unlink(filePath);
-				free(filePath);
 				return 0;
 			case '1':
 				filePath = createView(username,1);
 				int myReservationsFd=open(filePath,O_RDONLY);
 				char* file=fileIntoString(myReservationsFd);
 				write(clientFd,file,strlen(file)+1);
+				unlink(filePath);
+				free(filePath);
 				break;
 			case '2': 
 				printf("option 2\n");
 				//spostare in metodo creazione reservation
-				filePath = createView(resource,2);
+				//filePath = createView(resource,2);
 				break;
 			case '3':
-				createReservation(username);
+				createReservation(clientFd,username);
 				break;
 			default:
 				message = "Please choose a valid option\n";
 				write(clientFd,message,strlen(message)+1);
 			}
 	} while(1==1);
-	return 0;
 }

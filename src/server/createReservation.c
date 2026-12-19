@@ -1,5 +1,9 @@
-#include <"stdio.h">
-#include <"fcntl.h">
+#include <stdio.h>
+#include <fcntl.h>
+#include <string.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include "readUtils.h"
 
 //ha senso verificare che non si scontrino in scrittura?
 int lock = 1;
@@ -20,29 +24,50 @@ typedef struct time {
 		int minutes;
 	} Time;
 
-void createReservation(char* username) {
+void createReservation(int clientFd, char* username) {
 	char id [5];
 	char resource [20];
 	Date reservationDate;
 	Time startingTime;
 	Time endTime;
 	char reservationState;
+	int exists[1];
 	
 	// 1. chiedere tutte le info necessarie
 	// a. controllo degli input
 	// b. creare view sulla risorsa e controllare orari
 	// 2. verificare nessun altro stia scrivendo
 	// 3. scrittura effettiva
-	char* message "Choose a resource to reserve from the list below:\n";
 	
 	// 1
-	
+	char* message = "Choose a resource to reserve from the list below:\n\n";
+	write(clientFd,message,strlen(message)+1);
+	int resourcesFd=open("../resources.txt",O_RDONLY);
+	char* file=fileIntoString(resourcesFd);
+	write(clientFd,file,strlen(file)+1);
+	lseek(resourcesFd,0,SEEK_SET);
+	do {
+		readIntoString(clientFd,resource);
+		exists[0] = elementExists(resourcesFd,resource);
+		if (exists[0]==FALSE) {
+			message = "resource not found, try again:\n";
+			write(clientFd,message,strlen(message)+1);
+			write(clientFd,exists,sizeof(exists));
+		}
+	} while (exists[0]==FALSE);
+	close(resourcesFd);
+	printf("hai scelto %s\n",resource);
+	/*
+	//2
 	while(lock<1) {
 	char* message;
+	sleep(1);
 	}
+	//3
 	lock--;
-	int reservationsFd = open("reservations.txt",O_WRONLY);
+	int reservationsFd = open("../reservations.txt",O_WRONLY);
 	// scrittura
 	close(reservationsFd);
 	lock++;
+	*/
 }

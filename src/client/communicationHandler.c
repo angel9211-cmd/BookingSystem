@@ -4,6 +4,10 @@
 #include <stdio.h>
 #include "readUtils.h"
 #include "communicationHandler.h"
+#include "handler_createReservation.h"
+
+//TODO: creare nuovo albero di sottocartelle per servizi e routine 
+// di comunicazione
 
 char message [100];
 char option [2] = "0";
@@ -79,6 +83,7 @@ void handler_startSession(int clientFd){
 	} while	(option[0]=='0');
 }
 
+
 int handler_userMainCicle(int clientFd) {
 	// stesso di startSession
 	do {
@@ -96,7 +101,7 @@ int handler_userMainCicle(int clientFd) {
 				printf("client: option2\n");
 				break;
 			case '3':
-				printf("option3\n");
+				handler_createReservation(clientFd);
 				break;
 			default:
 				readAndPrint(clientFd,message);
