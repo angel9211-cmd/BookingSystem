@@ -16,9 +16,10 @@ void handler_createReservation(int clientFd) {
 	readAndPrint(clientFd,message);
 	readAndPrint(clientFd,message);
 	do {
+	//printf("client: aspetto inserimento\n");
 	readFromStdin(resource);
 	write(clientFd,resource,strlen(resource)+1);
 	readAndPrint(clientFd,message);
-	read(clientFd,exists,sizeof(exists));
+	read(clientFd,&exists,sizeof(int));
 	} while (exists[0]==FALSE);
 }

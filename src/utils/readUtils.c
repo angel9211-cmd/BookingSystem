@@ -29,6 +29,8 @@ void readIntoString(int fd, char* buffer) {
 	} while (end!=0 && *buffer++!='\0');
 }
 
+// mette il contenuto di un file in una stringa
+// restituisce il puntatore alla sttringa
 char* fileIntoString(int fd) {
 	int fileSize;
 	char counter[1];
@@ -39,6 +41,7 @@ char* fileIntoString(int fd) {
 	lseek(fd,0,SEEK_SET);
 	read(fd,fileBuffer,fileSize);
 	fileBuffer[fileSize+1] = '\n';
+	lseek(fd,0,SEEK_SET);
 	return fileBuffer;
 	
 }
@@ -78,6 +81,7 @@ void backToStartField(int fd) {
 		offset=lseek(fd,-2,SEEK_CUR);
 		read(fd,currentCharFile,1);
 	}
+	lseek(fd,-1,SEEK_CUR);
 }
 
 //verifica l'esistenza di un certo elemento nel file in input
@@ -85,6 +89,22 @@ int elementExists(int fd, char* element){
 	int i=0;
 	do {
 		if(read(fd,currentCharFile,1)==0)return FALSE;
+		if (currentCharFile[0]!=element[i]) {
+			if(currentCharFile[0]==' ')return FALSE;
+			changeLine(fd,1);
+			i=-1;
+			}
+		i++;
+	} while (element[i]!='\0');
+	return TRUE;
+}
+
+int elementExistsTest(int fd, char* element){
+	int i=0;
+	do {
+		printf("inizio controllo\n");
+		if(read(fd,currentCharFile,1)==0)return FALSE;
+		printf("ho letto '%c' e lo confronto con '%c'\n", currentCharFile[0], element[i]);
 		if (currentCharFile[0]!=element[i]) {
 			if(currentCharFile[0]==' ')return FALSE;
 			changeLine(fd,1);

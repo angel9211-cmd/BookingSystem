@@ -12,8 +12,7 @@
 // fermati
 
 // crea file da usare come vista su un elemento in input
-//TODO: cambiare nome e rendere generale per users e resources
-char* createView(char* field, int k){
+char* createView(char* field, int fieldNumber){
 	//TODO: aggiungere messaggio in caso no reservations
 	char* filePath = calloc(20, sizeof(char));
 	char buffer[1]; // buffer per poter usare read()
@@ -22,8 +21,7 @@ char* createView(char* field, int k){
 	int myReservationsFd=open(filePath, O_CREAT|O_RDWR, 0660);
 	int reservationsFd=open("../reservations.txt", O_RDONLY);
 	while (read(reservationsFd,buffer,1)>0) {
-		//CAMBIARE
-		skipToField(reservationsFd,k); // spostamento su campo di field
+		skipToField(reservationsFd,fieldNumber); // spostamento su campo di field
 		if (confrontFromFile(reservationsFd,field)==TRUE) {
 			backToStartField(reservationsFd);
 			copyRecord(reservationsFd,myReservationsFd);

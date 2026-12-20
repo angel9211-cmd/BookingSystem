@@ -40,20 +40,23 @@ void createReservation(int clientFd, char* username) {
 	// 3. scrittura effettiva
 	
 	// 1
-	char* message = "Choose a resource to reserve from the list below:\n\n";
+	char* message = "Choose a resource to reserve from the list below:\n";
 	write(clientFd,message,strlen(message)+1);
 	int resourcesFd=open("../resources.txt",O_RDONLY);
 	char* file=fileIntoString(resourcesFd);
 	write(clientFd,file,strlen(file)+1);
-	lseek(resourcesFd,0,SEEK_SET);
 	do {
 		readIntoString(clientFd,resource);
 		exists[0] = elementExists(resourcesFd,resource);
 		if (exists[0]==FALSE) {
 			message = "resource not found, try again:\n";
 			write(clientFd,message,strlen(message)+1);
-			write(clientFd,exists,sizeof(exists));
+			lseek(resourcesFd,0,SEEK_SET);
+		} else {
+			message = "resource choosen correctly\n";
+			write(clientFd,message,strlen(message)+1);
 		}
+		write(clientFd,exists,sizeof(int));
 	} while (exists[0]==FALSE);
 	close(resourcesFd);
 	printf("hai scelto %s\n",resource);
