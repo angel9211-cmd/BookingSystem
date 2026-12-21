@@ -3,6 +3,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <time.h>
 #include "readUtils.h"
 
 //ha senso verificare che non si scontrino in scrittura?
@@ -11,13 +12,6 @@ int lock = 1;
 //TODO: controllare la struct già fatta di C per le date
 // verificare se ha senso chiedere le info lato client o fare richiesta
 // qui e controllo là, si può allora fare anche controllo credenziali
-
-
-typedef struct date {
-		int day;
-		int month;
-		int year;
-	} Date;
 	
 typedef struct time {
 		int hours;
@@ -25,9 +19,9 @@ typedef struct time {
 	} Time;
 
 void createReservation(int clientFd, char* username) {
-	char id [5];
+	int id;
 	char resource [20];
-	Date reservationDate;
+	char date[10];
 	Time startingTime;
 	Time endTime;
 	char reservationState;
@@ -40,6 +34,7 @@ void createReservation(int clientFd, char* username) {
 	// 3. scrittura effettiva
 	
 	// 1
+	//scelta della risorsa da prenotare
 	char* message = "Choose a resource to reserve from the list below:\n";
 	write(clientFd,message,strlen(message)+1);
 	int resourcesFd=open("../resources.txt",O_RDONLY);
@@ -59,7 +54,12 @@ void createReservation(int clientFd, char* username) {
 		write(clientFd,exists,sizeof(int));
 	} while (exists[0]==FALSE);
 	close(resourcesFd);
-	printf("hai scelto %s\n",resource);
+	//scelta della data
+	message = "choose a date for your reservation in this format:\n"
+			  "dd/mm/yyyy\n";
+	write(clientFd,message,strlen(message)+1);
+	readIntoString(clientFd,date);
+	printf("server: data selezionata -> %s\n",date);
 	/*
 	//2
 	while(lock<1) {
