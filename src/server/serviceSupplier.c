@@ -96,8 +96,6 @@ int supplier_userMainCicle(int clientFd,char* username) {
 				break;
 			case '2': 
 				printf("option 2\n");
-				//spostare in metodo creazione reservation
-				//filePath = createView(resource,2);
 				break;
 			case '3':
 				createReservation(clientFd,username);

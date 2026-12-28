@@ -5,26 +5,23 @@
 #include "timeChecker.h"
 
 
-
 int dateCheck(char* date) {
 	typedef struct tm Date;
 	time_t now = time(NULL);
 	Date* today = localtime(&now);
-	//if (dateFormatCheck(date)==FALSE) return FALSE;
 	Date inputDate;
 	//conversione valori della data in interi
-	char day[2] = {date[0], date[1]};
-	char month[2] = {date[3], date[4]};
-	char year[4] = {date[6], date[7], date[8], date[9]};
+	char day[3] = {date[0], date[1]};
+	char month[3] = {date[3], date[4]};
+	char year[5] = {date[6], date[7], date[8], date[9]};
 	sscanf(day, "%d", &inputDate.tm_mday);
 	sscanf(month, "%d", &inputDate.tm_mon);
 	sscanf(year, "%d", &inputDate.tm_year);
-	printf("date check d:%d,m:%d,y:%d\n",inputDate.tm_mday,inputDate.tm_mon,inputDate.tm_year);
 	//controllo validità data
 	today->tm_year += 1900;
 	if (inputDate.tm_year<today->tm_year) return FALSE;
 	today->tm_mon++;
-	if (inputDate.tm_mon<today->tm_mon) return FALSE;
+	if (inputDate.tm_mon>today->tm_mon) return FALSE;
 	switch(inputDate.tm_mon){
 		case 2:
 			if (inputDate.tm_mday>28) return FALSE;
@@ -47,7 +44,40 @@ int dateCheck(char* date) {
 	return TRUE;
 }
 
-int dateFormatCheck(char* date){
+int dateFormatCheck(char* date){ 
 	if (date[2]!='/' || date[5]!='/') return FALSE;
 	if (strlen(date)!=10) return FALSE;
+	return TRUE;
+}
+
+int timeFormatCheck(char* startingTime,char* endingTime){
+	if (startingTime[2]!=':' || endingTime[2]!=':') return FALSE;
+	if (strlen(startingTime)!=5 || strlen(endingTime)!=5) return FALSE;
+	return TRUE;
+}
+	
+Time timeCast(char* time){
+	Time timeCasted;
+	char timeHour[3] = {time[0],time[1]};
+	char timeMinutes[3] = {time[3],time[4]};
+	sscanf(timeHour, "%d", &timeCasted.hours);
+	sscanf(timeMinutes, "%d", &timeCasted.minutes);
+	return timeCasted;
+}
+	
+int timeCheck(char* startingTime,char* endingTime){
+	//conversione valori dell'orario in interi
+	Time start = timeCast(startingTime);
+	Time end = timeCast(endingTime);
+	//controllo validità orario
+	if (start.hours<0 || start.hours>23) return FALSE;
+	if (start.minutes!=30 || start.minutes!=0) return FALSE;
+	if (end.hours<0 || end.hours>23) return FALSE;
+	if (end.minutes!=30 || end.minutes!=0) return FALSE;
+	if (start.hours<end.hours) return FALSE;
+	return TRUE;
+}
+
+int timeOverlaps(char* startingTime, char* endingTime){
+
 }

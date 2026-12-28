@@ -11,7 +11,7 @@
 
 void handler_createReservation(int clientFd) {
 	char message [100];
-	int exists[1];
+	int result[1];
 	char input [20];
 	
 	//scelta risorsa
@@ -22,18 +22,32 @@ void handler_createReservation(int clientFd) {
 	readFromStdin(input);
 	write(clientFd,input,strlen(input)+1);
 	readAndPrint(clientFd,message);
-	read(clientFd,&exists,sizeof(int));
-	} while (exists[0]==FALSE);
+	read(clientFd,&result,sizeof(int));
+	} while (result[0]==FALSE);
 	
 	//scelta data
 	readAndPrint(clientFd,message);
-	int valid;
 	do {
 		readFromStdin(input);
-		valid = dateFormatCheck(input);
-		if (valid == FALSE) printf("date format is not valid, try again:\n");
-		valid = dateCheck(input);
-		if (valid == FALSE) printf("date is not valid, try again:\n");
-	} while (valid == FALSE);
+		result[0] = dateFormatCheck(input);
+		if (result[0] == FALSE) {
+		printf("date format is not correct, try again:\n");
+		} else {
+			result[0] = dateCheck(input);
+			if (result[0] == FALSE) printf("date is not valid, try again:\n");
+		}
+	} while (result[0] == FALSE);
 	write(clientFd,input,strlen(input)+1);
+	//scelta orario
+	do {
+		readAndPrint(clientFd,message);
+		readAndPrint(clientFd,message);
+		readFromStdin(input);
+		write(clientFd,input,strlen(input)+1);
+		readAndPrint(clientFd,message);
+		readFromStdin(input);
+		write(clientFd,input,strlen(input)+1);
+		read(clientFd,&result,sizeof(int));
+	} while (result[0]==FALSE);
+	readAndPrint(clientFd,message);
 }

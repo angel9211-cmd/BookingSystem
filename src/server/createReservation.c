@@ -5,27 +5,24 @@
 #include <unistd.h>
 #include <time.h>
 #include "readUtils.h"
+#include "timeChecker.h"
 
-//ha senso verificare che non si scontrino in scrittura?
+
 int lock = 1;
 
-//TODO: controllare la struct già fatta di C per le date
+//TODO:
 // verificare se ha senso chiedere le info lato client o fare richiesta
 // qui e controllo là, si può allora fare anche controllo credenziali
 	
-typedef struct time {
-		int hours;
-		int minutes;
-	} Time;
 
 void createReservation(int clientFd, char* username) {
 	int id;
 	char resource [20];
-	char date[10];
-	Time startingTime;
-	Time endTime;
+	char date[11];
+	char startingTime[6];
+	char endTime[6];
 	char reservationState;
-	int exists[1];
+	int result[1];
 	
 	// 1. chiedere tutte le info necessarie
 	// a. controllo degli input
@@ -42,8 +39,8 @@ void createReservation(int clientFd, char* username) {
 	write(clientFd,file,strlen(file)+1);
 	do {
 		readIntoString(clientFd,resource);
-		exists[0] = elementExists(resourcesFd,resource);
-		if (exists[0]==FALSE) {
+		result[0] = elementExists(resourcesFd,resource);
+		if (result[0]==FALSE) {
 			message = "resource not found, try again:\n";
 			write(clientFd,message,strlen(message)+1);
 			lseek(resourcesFd,0,SEEK_SET);
@@ -51,8 +48,8 @@ void createReservation(int clientFd, char* username) {
 			message = "resource choosen correctly\n";
 			write(clientFd,message,strlen(message)+1);
 		}
-		write(clientFd,exists,sizeof(int));
-	} while (exists[0]==FALSE);
+		write(clientFd,result,sizeof(int));
+	} while (result[0]==FALSE);
 	close(resourcesFd);
 	//scelta della data
 	message = "choose a date for your reservation in this format:\n"
@@ -60,6 +57,36 @@ void createReservation(int clientFd, char* username) {
 	write(clientFd,message,strlen(message)+1);
 	readIntoString(clientFd,date);
 	printf("server: data selezionata -> %s\n",date);
+	//scelta orario
+	message = "choose a starting hour for your reservation in one of these formats:\n"
+			  "1) hh:00\n"
+			  "2) hh:30\n";
+	do {
+		write(clientFd,message,strlen(message)+1);
+		message = "staring time:\n";
+		write(clientFd,message,strlen(message)+1);
+		readIntoString(clientFd,startingTime);
+		message = "ending time:\n";
+		write(clientFd,message,strlen(message)+1);
+		readIntoString(clientFd,endTime);
+		result[0] = timeFormatCheck(startingTime,endTime);
+		if (result[0] == FALSE) {
+			message = "time format is not correct\n";
+		} else {
+			result[0] = timeCheck(startingTime,endTime);
+			if (result[0] == FALSE){
+				message = "inserted hour is not valid\n";
+			} else {
+				result[0] = timeOverlaps(startingTime,endTime);
+				if (result[0] == FALSE){
+				message = "chosen hour overlaps with an other existing reservation\n"
+						  "please choose a different one:\n";
+			}
+		}
+		write(clientFd,result,sizeof(int));
+	} while(result[0]==FALSE);
+	message = "hour chosen correctly\n";
+	write(clientFd,message,strlen(message)+1);
 	/*
 	//2
 	while(lock<1) {

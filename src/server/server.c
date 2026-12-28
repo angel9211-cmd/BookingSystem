@@ -37,9 +37,6 @@ int main (void) {
 	}
 	listen(serverFd,5);
 
-	/****/
-	
-
 	/*server si mette in attesa di connessioni*/
 	while(1) {
 	printf("Server: waiting for connections...\n");
