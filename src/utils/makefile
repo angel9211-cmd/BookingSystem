@@ -4,8 +4,8 @@ all:
 	cc -c DBUtils.c
 	cc -c writeUtils.c
 	cc -c timeChecker.c
-	cp *.o *.h ../server
-	cp *.o *.h ../client
+	cp *.o ../server
+	cp *.o ../client
 	
 clean: 
 	rm -f core *.o 

@@ -5,7 +5,7 @@
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
-#include "readUtils.h"
+#include "../utils/readUtils.h"
 #include "communicationHandler.h"
 
 int main(void) {

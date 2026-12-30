@@ -88,7 +88,7 @@ void backToStartField(int fd) {
 int elementExists(int fd, char* element){
 	int i=0;
 	do {
-		if(read(fd,currentCharFile,1)==0)return FALSE;
+		if(read(fd,currentCharFile,1)==0) return FALSE;
 		if (currentCharFile[0]!=element[i]) {
 			if(currentCharFile[0]==' ')return FALSE;
 			changeLine(fd,1);
@@ -96,15 +96,17 @@ int elementExists(int fd, char* element){
 			}
 		i++;
 	} while (element[i]!='\0');
+	if(read(fd,currentCharFile,1)!=0){
+		if (currentCharFile[0]!=' ' && currentCharFile[0]!='\n') return FALSE;
+	}
 	return TRUE;
 }
 
 int elementExistsTest(int fd, char* element){
 	int i=0;
 	do {
-		printf("inizio controllo\n");
-		if(read(fd,currentCharFile,1)==0)return FALSE;
-		printf("ho letto '%c' e lo confronto con '%c'\n", currentCharFile[0], element[i]);
+		if(read(fd,currentCharFile,1)==0) return FALSE;
+		printf ("ho letto %c, confronto con %c\n",currentCharFile[0],element[i]);
 		if (currentCharFile[0]!=element[i]) {
 			if(currentCharFile[0]==' ')return FALSE;
 			changeLine(fd,1);
@@ -112,6 +114,9 @@ int elementExistsTest(int fd, char* element){
 			}
 		i++;
 	} while (element[i]!='\0');
+	if(read(fd,currentCharFile,1)!=0){
+		if (currentCharFile[0]!=' ' && currentCharFile[0]!='\n') return FALSE;
+	}
 	return TRUE;
 }
 
@@ -123,6 +128,7 @@ int confrontFromFile(int fd, char* inputString) {
 		if(currentCharFile[0]!=inputString[i]) return FALSE;
 		i++;
 	}
+	if (i==0) return FALSE;
 	return TRUE;
 }
 

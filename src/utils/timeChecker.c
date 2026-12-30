@@ -1,12 +1,17 @@
 #include <stdio.h>
 #include <time.h>
 #include <string.h>
-#include "readUtils.h"
-#include "timeChecker.h"
+#include "../utils/readUtils.h"
+#include "../utils/timeChecker.h"
+
+typedef struct tm Date; 
+typedef struct hour {
+		int hours;
+		int minutes;
+		} Time;
 
 
-int dateCheck(char* date) {
-	typedef struct tm Date;
+int dateCheck(char* date) {              
 	time_t now = time(NULL);
 	Date* today = localtime(&now);
 	Date inputDate;
@@ -56,24 +61,25 @@ int timeFormatCheck(char* startingTime,char* endingTime){
 	return TRUE;
 }
 	
-Time timeCast(char* time){
-	Time timeCasted;
+void timeCast(char* time, Time timeCasted){
 	char timeHour[3] = {time[0],time[1]};
 	char timeMinutes[3] = {time[3],time[4]};
 	sscanf(timeHour, "%d", &timeCasted.hours);
 	sscanf(timeMinutes, "%d", &timeCasted.minutes);
-	return timeCasted;
 }
 	
 int timeCheck(char* startingTime,char* endingTime){
 	//conversione valori dell'orario in interi
-	Time start = timeCast(startingTime);
-	Time end = timeCast(endingTime);
+	Time start;
+	Time end;
+	timeCast(startingTime,start);
+	timeCast(endingTime,end);
+	printf("start: %d:%d, end: %d:%d",start.hours,start.minutes,end.hours,end.minutes);
 	//controllo validità orario
 	if (start.hours<0 || start.hours>23) return FALSE;
-	if (start.minutes!=30 || start.minutes!=0) return FALSE;
+	if (start.minutes!=30 && start.minutes!=0) return FALSE;
 	if (end.hours<0 || end.hours>23) return FALSE;
-	if (end.minutes!=30 || end.minutes!=0) return FALSE;
+	if (end.minutes!=30 && end.minutes!=0) return FALSE;
 	if (start.hours<end.hours) return FALSE;
 	return TRUE;
 }

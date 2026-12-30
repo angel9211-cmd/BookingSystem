@@ -4,9 +4,9 @@
 #include <fcntl.h>
 #include <stdlib.h>
 #include "login.h"
-#include "readUtils.h"
+#include "../utils/readUtils.h"
 #include "createUser.h"
-#include "DBUtils.h"
+#include "../utils/DBUtils.h"
 #include "createReservation.h"
 #include <errno.h>
 

@@ -7,9 +7,9 @@
 #include <signal.h>
 #include <errno.h>
 #include <unistd.h>
-#include "readUtils.h"
+#include "../utils/readUtils.h"
 #include "serviceSupplier.h"
-#include "DBUtils.h"
+#include "../utils/DBUtils.h"
 
 int main (void) {
 	/*sezione codice per creazione socket*/

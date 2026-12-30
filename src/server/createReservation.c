@@ -4,8 +4,8 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <time.h>
-#include "readUtils.h"
-#include "timeChecker.h"
+#include "../utils/readUtils.h"
+#include "../utils/timeChecker.h"
 
 
 int lock = 1;
@@ -71,16 +71,17 @@ void createReservation(int clientFd, char* username) {
 		readIntoString(clientFd,endTime);
 		result[0] = timeFormatCheck(startingTime,endTime);
 		if (result[0] == FALSE) {
-			message = "time format is not correct\n";
+			message = "time format is not correct,try again\n";
 		} else {
 			result[0] = timeCheck(startingTime,endTime);
 			if (result[0] == FALSE){
-				message = "inserted hour is not valid\n";
+				message = "inserted hour is not valid,try again\n";
 			} else {
 				result[0] = timeOverlaps(startingTime,endTime);
 				if (result[0] == FALSE){
 				message = "chosen hour overlaps with an other existing reservation\n"
 						  "please choose a different one:\n";
+				}
 			}
 		}
 		write(clientFd,result,sizeof(int));

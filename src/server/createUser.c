@@ -3,8 +3,8 @@
 #include <string.h>
 #include <stdlib.h>
 #include <fcntl.h>
-#include "readUtils.h"
-#include "writeUtils.h"
+#include "../utils/readUtils.h"
+#include "../utils/writeUtils.h"
 #include "createUser.h"
 
 //TODO controllare lunghezza user e password lato client
